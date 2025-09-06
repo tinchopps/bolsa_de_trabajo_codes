@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Bolsa de Trabajo</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Menú lateral" data-js="sidebar">
+    <div class="sidebar__header">
+      <button class="sidebar__toggle" aria-label="Colapsar menú" title="Colapsar" data-js="toggleSidebar">
+        <!-- Ícono menú (SVG inline) -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="sidebar__brand">CODES</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Principal">
+      <ul class="sidebar__list">
+        <li><a href="#" class="sidebar__item sidebar__item--active" aria-current="page"><span class="sidebar__icon" aria-hidden="true">🏠</span><span class="sidebar__label">Inicio</span></a></li>
+        <li><a href="#" class="sidebar__item"><span class="sidebar__icon" aria-hidden="true">💼</span><span class="sidebar__label">Ofertas</span></a></li>
+        <li><a href="#" class="sidebar__item"><span class="sidebar__icon" aria-hidden="true">👥</span><span class="sidebar__label">Usuarios</span></a></li>
+        <li><a href="#" class="sidebar__item"><span class="sidebar__icon" aria-hidden="true">⚙️</span><span class="sidebar__label">Ajustes</span></a></li>
+      </ul>
+    </nav>
+    <footer class="sidebar__footer">
+      <small>&copy; 2025 CODES</small>
+    </footer>
+  </aside>
+  <div class="main-wrapper">
+    <header class="topbar" role="banner">
+      <div class="topbar__user" aria-label="Usuario actual">
+        <div class="avatar" aria-hidden="true">A</div>
+        <span class="topbar__username">Admin</span>
+      </div>
+      <button id="topbarMenuToggle" class="topbar__menu-toggle" aria-expanded="false" aria-controls="topbarMenu" aria-label="Abrir menú">⋮</button>
+      <div id="topbarMenu" class="topbar__menu" role="menu" hidden>
+        <ul class="topbar__menu-list">
+          <li><a role="menuitem" href="#">Inicio</a></li>
+          <li><a role="menuitem" href="#">Ofertas</a></li>
+          <li><a role="menuitem" href="#">Usuarios</a></li>
+          <li><a role="menuitem" href="#">Ajustes</a></li>
+        </ul>
+      </div>
+    </header>
+    <main class="main" id="main" tabindex="-1">
+      <section class="section metrics" aria-labelledby="metrics-title">
+        <header class="section__header">
+          <h2 id="metrics-title" class="section__title">Métricas</h2>
+        </header>
+        <div class="metrics__grid" data-js="metricsGrid"><!-- cards renderizadas por JS --></div>
+      </section>
+      <section class="section offers" aria-labelledby="offers-title">
+        <header class="section__header">
+          <h2 id="offers-title" class="section__title">Últimas Ofertas</h2>
+          <div class="filter-group">
+            <label for="filterEstado" class="filter-group__label">Estado:
+              <select id="filterEstado" aria-label="Filtrar por estado" data-js="filterEstado" class="filter-select">
+                <option value="all">Todos</option>
+                <option value="activa">Activa</option>
+                <option value="en_revision">En Revisión</option>
+                <option value="vencida">Vencida</option>
+              </select>
+            </label>
+          </div>
+        </header>
+        <div class="table-wrapper">
+          <table class="table table-jobs" aria-describedby="offers-caption">
+            <caption id="offers-caption" class="sr-only">Tabla de últimas ofertas con correo, estado, fecha y enlace.</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Enlace</th>
+              </tr>
+            </thead>
+            <tbody data-js="offersBody"><!-- filas generadas JS --></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section activity" aria-labelledby="activity-title">
+        <header class="section__header">
+          <h2 id="activity-title" class="section__title">Actividad Reciente</h2>
+        </header>
+        <div class="placeholder" data-js="activityPlaceholder">(Próximamente)</div>
+      </section>
+    </main>
+    <footer class="footer" role="contentinfo">
+      <small>Dashboard interno - Versión inicial</small>
+    </footer>
+  </div>
+  <script type="module" src="../js/dashboard/init.js"></script>
+</body>
+</html>
